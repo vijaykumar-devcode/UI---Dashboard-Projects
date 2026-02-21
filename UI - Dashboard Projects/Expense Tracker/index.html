@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinTrack · professional expense dashboard</title>
+  <!-- clean, no external libraries: pure CSS & vanilla JS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode">
+  <div class="app">
+    <!-- SIDEBAR (dark, with icons) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <span class="logo">FinTrack</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" data-view="dashboard" class="nav-item active">
+          <span class="nav-icon">📊</span> Overview
+        </a>
+        <a href="#" data-view="add" class="nav-item">
+          <span class="nav-icon">➕</span> Add Expense
+        </a>
+        <a href="#" data-view="categories" class="nav-item">
+          <span class="nav-icon">🏷️</span> Categories
+        </a>
+        <a href="#" data-view="analytics" class="nav-item">
+          <span class="nav-icon">📈</span> Analytics
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <span>v2.0</span>
+      </div>
+    </aside>
+
+    <!-- MAIN PANEL (right side) -->
+    <main class="main">
+      <!-- TOP NAVBAR -->
+      <header class="header">
+        <div class="header-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+          <span class="page-title" id="pageTitle">Dashboard</span>
+        </div>
+        <div class="header-center">
+          <a href="#" data-view="dashboard" class="header-link active">Dashboard</a>
+          <a href="#" data-view="reports" class="header-link">Reports</a>
+          <a href="#" data-view="settings" class="header-link">Settings</a>
+        </div>
+        <div class="header-right">
+          <div class="user-dropdown">
+            <span class="user-name">👤 John</span>
+            <div class="dropdown-menu">
+              <a href="#" id="profileLink">Profile</a>
+              <a href="#" id="logoutBtn">Logout</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- DYNAMIC CONTENT -->
+      <div class="content" id="content"></div>
+    </main>
+  </div>
+
+  <!-- OVERLAY FOR MOBILE SIDEBAR -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

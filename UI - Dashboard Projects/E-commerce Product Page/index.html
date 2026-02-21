@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopX · modern e‑commerce</title>
+  <!-- Font Awesome icons (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <i class="fas fa-store"></i> ShopX
+      </div>
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search for products...">
+        <button id="searchBtn"><i class="fas fa-search"></i></button>
+      </div>
+      <div class="nav-actions">
+        <div class="cart-icon" id="cartIcon">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </div>
+        <div class="user-dropdown">
+          <i class="fas fa-user-circle"></i> <i class="fas fa-chevron-down"></i>
+          <!-- simple dropdown mock -->
+          <div class="dropdown-menu">
+            <a href="#">Profile</a>
+            <a href="#">Orders</a>
+            <a href="#">Logout</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN LAYOUT (sidebar + content) -->
+  <div class="app-container">
+    <!-- SIDEBAR (categories & filters) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-section">
+        <h3><i class="fas fa-list"></i> Categories</h3>
+        <ul class="category-list" id="categoryList">
+          <!-- filled via js -->
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h3><i class="fas fa-sliders-h"></i> Price</h3>
+        <div class="filter-group" id="priceFilter">
+          <label><input type="radio" name="price" value="all" checked> All</label>
+          <label><input type="radio" name="price" value="0-25"> Under $25</label>
+          <label><input type="radio" name="price" value="25-50"> $25 – $50</label>
+          <label><input type="radio" name="price" value="50-100"> $50 – $100</label>
+          <label><input type="radio" name="price" value="100+"> Over $100</label>
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <h3><i class="fas fa-star"></i> Rating</h3>
+        <div class="filter-group" id="ratingFilter">
+          <label><input type="radio" name="rating" value="all" checked> All</label>
+          <label><input type="radio" name="rating" value="4"> 4★ & above</label>
+          <label><input type="radio" name="rating" value="3"> 3★ & above</label>
+          <label><input type="radio" name="rating" value="2"> 2★ & above</label>
+        </div>
+      </div>
+      <button class="clear-filters" id="clearFilters"><i class="fas fa-undo-alt"></i> Clear filters</button>
+    </aside>
+
+    <!-- MAIN CONTENT (products grid + sort) -->
+    <main class="main-content">
+      <div class="sort-bar">
+        <label><i class="fas fa-sort"></i> Sort by: </label>
+        <select id="sortSelect">
+          <option value="default">Featured</option>
+          <option value="lowToHigh">Price: Low to High</option>
+          <option value="highToLow">Price: High to Low</option>
+        </select>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+    </main>
+  </div>
+
+  <!-- CART DRAWER (slide from right) -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h2>Your Cart <i class="fas fa-shopping-bag"></i></h2>
+      <button id="closeCart"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total" id="cartTotal">Total: $0.00</div>
+      <button class="checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- PRODUCT DETAIL MODAL (with gallery) -->
+  <div class="modal" id="productModal">
+    <div class="modal-content">
+      <span class="close-modal" id="closeModal">&times;</span>
+      <div class="modal-body" id="modalBody">
+        <!-- dynamic content -->
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT PAGE UI (hidden by default) -->
+  <div class="checkout-page" id="checkoutPage" style="display: none;">
+    <div class="checkout-container">
+      <h2>Checkout <i class="fas fa-credit-card"></i></h2>
+      <div class="checkout-layout">
+        <div class="order-summary" id="orderSummary"></div>
+        <div class="payment-form">
+          <h3>Payment Details</h3>
+          <input type="text" placeholder="Full name" value="John Doe">
+          <input type="text" placeholder="Address" value="123 Main St">
+          <input type="text" placeholder="Credit card" value="**** **** **** 1234">
+          <button class="place-order-btn" id="placeOrder">Place order (demo)</button>
+          <button class="back-shop" id="backToShop"><i class="fas fa-arrow-left"></i> Back to shopping</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast-container" id="toast"></div>
+
+  <!-- script -->
+  <script src="script.js"></script>
+</body>
+</html>

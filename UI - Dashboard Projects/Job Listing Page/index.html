@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JobPortal · modern job board</title>
+    <!-- Font Awesome 6 (free) for clean icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- NAVBAR (fully responsive) -->
+    <header class="navbar">
+      <div class="nav-container">
+        <div class="nav-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="logo" id="homeLogo">JobPortal</div>
+        </div>
+        <div class="nav-center">
+          <div class="search-wrapper">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="searchInput" placeholder="Search jobs..." />
+          </div>
+          <div class="location-wrapper">
+            <i class="fas fa-map-marker-alt"></i>
+            <input type="text" id="locationInput" placeholder="Location" />
+          </div>
+        </div>
+        <div class="nav-right">
+          <div class="profile-dropdown">
+            <button class="profile-btn">
+              <i class="fas fa-user-circle"></i> Profile
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="dropdown-content">
+              <a href="#" id="viewSavedJobsLink"
+                ><i class="fas fa-bookmark"></i> Saved jobs</a
+              >
+              <a href="#" id="viewProfileSettingsLink"
+                ><i class="fas fa-sliders-h"></i> Profile settings</a
+              >
+              <hr />
+              <a href="#" id="logoutMock"
+                ><i class="fas fa-sign-out-alt"></i> Logout (mock)</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- overlay for mobile sidebar -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- MAIN LAYOUT (sidebar + content) -->
+    <div class="app-container">
+      <!-- SIDEBAR FILTERS -->
+      <aside class="sidebar" id="sidebar">
+        <h3>Filters <i class="fas fa-sliders-h"></i></h3>
+
+        <div class="filter-group">
+          <span>Job Type</span>
+          <div>
+            <input
+              type="checkbox"
+              id="job-fulltime"
+              class="filter-type"
+              value="Full-time"
+            />
+            <label for="job-fulltime">Full-time</label>
+          </div>
+          <div>
+            <input
+              type="checkbox"
+              id="job-parttime"
+              class="filter-type"
+              value="Part-time"
+            />
+            <label for="job-parttime">Part-time</label>
+          </div>
+          <div>
+            <input
+              type="checkbox"
+              id="job-remote"
+              class="filter-type"
+              value="Remote"
+            />
+            <label for="job-remote">Remote</label>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span>Experience</span>
+          <div>
+            <input
+              type="checkbox"
+              id="exp-entry"
+              class="filter-exp"
+              value="Entry"
+            />
+            <label for="exp-entry">Entry</label>
+          </div>
+          <div>
+            <input
+              type="checkbox"
+              id="exp-mid"
+              class="filter-exp"
+              value="Mid"
+            />
+            <label for="exp-mid">Mid</label>
+          </div>
+          <div>
+            <input
+              type="checkbox"
+              id="exp-senior"
+              class="filter-exp"
+              value="Senior"
+            />
+            <label for="exp-senior">Senior</label>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span>Salary (yearly)</span>
+          <div>
+            <input
+              type="radio"
+              id="salary-all"
+              name="salary"
+              class="filter-salary"
+              value="all"
+              checked
+            />
+            <label for="salary-all">All</label>
+          </div>
+          <div>
+            <input
+              type="radio"
+              id="salary-0-50k"
+              name="salary"
+              class="filter-salary"
+              value="0-50k"
+            />
+            <label for="salary-0-50k">0 - $50k</label>
+          </div>
+          <div>
+            <input
+              type="radio"
+              id="salary-50-80k"
+              name="salary"
+              class="filter-salary"
+              value="50k-80k"
+            />
+            <label for="salary-50-80k">$50k - $80k</label>
+          </div>
+          <div>
+            <input
+              type="radio"
+              id="salary-80-120k"
+              name="salary"
+              class="filter-salary"
+              value="80k-120k"
+            />
+            <label for="salary-80-120k">$80k - $120k</label>
+          </div>
+          <div>
+            <input
+              type="radio"
+              id="salary-120k-plus"
+              name="salary"
+              class="filter-salary"
+              value="120k+"
+            />
+            <label for="salary-120k-plus">$120k+</label>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label>Company name</label>
+          <input type="text" id="companyFilter" placeholder="e.g. Microsoft" />
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT (dynamic views) -->
+      <main class="main-content">
+        <!-- jobs view (default) -->
+        <div id="jobsView">
+          <div class="content-header">
+            <h2 id="resultsHeading">Jobs for you</h2>
+            <div class="sort-bar">
+              <label for="sortSelect">Sort by:</label>
+              <select id="sortSelect">
+                <option value="date-desc">Date (newest)</option>
+                <option value="salary-asc">Salary (low-high)</option>
+                <option value="salary-desc">Salary (high-low)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- job cards grid -->
+          <div id="jobsContainer" class="jobs-grid"></div>
+
+          <!-- pagination -->
+          <div class="pagination" id="pagination"></div>
+        </div>
+
+        <!-- saved jobs view (hidden by default) -->
+        <div id="savedJobsView" class="hidden">
+          <h2><i class="fas fa-bookmark"></i> Saved jobs</h2>
+          <div id="savedJobsContainer" class="jobs-grid"></div>
+          <p class="info-message" id="emptySavedMsg">No saved jobs yet.</p>
+        </div>
+
+        <!-- profile settings view (hidden) -->
+        <div id="profileSettingsView" class="hidden profile-settings">
+          <h2><i class="fas fa-user-cog"></i> Profile settings</h2>
+          <form id="profileForm">
+            <div class="form-group">
+              <label>Full name</label>
+              <input
+                type="text"
+                id="profileName"
+                placeholder="John Doe"
+                value="Alex Johnson"
+              />
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input
+                type="email"
+                id="profileEmail"
+                placeholder="alex@example.com"
+                value="alex.job@portal.com"
+              />
+            </div>
+            <div class="form-group">
+              <label>Location</label>
+              <input
+                type="text"
+                id="profileLocation"
+                placeholder="City"
+                value="New York, NY"
+              />
+            </div>
+            <button type="button" id="saveProfileMock" class="btn-primary">
+              Update profile (mock)
+            </button>
+          </form>
+          <p class="info-message" style="margin-top: 1rem">
+            *Changes are not persisted (demo)
+          </p>
+        </div>
+      </main>
+    </div>
+
+    <!-- APPLY MODAL (hidden by default) -->
+    <div id="applyModal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h3>
+          <i class="fas fa-paper-plane"></i> Apply for
+          <span id="modalJobTitle"></span>
+        </h3>
+        <form id="applyForm">
+          <div class="form-group">
+            <label>Full name</label>
+            <input
+              type="text"
+              id="applyName"
+              placeholder="Your name"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input
+              type="email"
+              id="applyEmail"
+              placeholder="you@example.com"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <span>Resume (mock)</span>
+            <label for="applyResume">Upload Resume *</label>
+            <input
+              type="file"
+              id="applyResume"
+              name="resume"
+              accept=".pdf,.doc"
+              required
+            />
+          </div>
+          <button type="submit" class="btn-primary">Submit application</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

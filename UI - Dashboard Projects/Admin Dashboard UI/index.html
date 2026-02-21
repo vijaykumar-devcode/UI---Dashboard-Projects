@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdminPro Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode">
+    <div class="app">
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <span class="logo-text">AdminPro</span>
+                <button class="collapse-btn" id="collapseBtn" title="Collapse sidebar">◀</button>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li data-page="dashboard" class="active"><a href="#"><span class="nav-icon">📊</span> <span class="nav-label">Dashboard</span></a></li>
+                    <li data-page="users"><a href="#"><span class="nav-icon">👥</span> <span class="nav-label">Users</span></a></li>
+                    <li data-page="orders"><a href="#"><span class="nav-icon">📦</span> <span class="nav-label">Orders</span></a></li>
+                    <li data-page="products"><a href="#"><span class="nav-icon">🛒</span> <span class="nav-label">Products</span></a></li>
+                    <li data-page="reports"><a href="#"><span class="nav-icon">📈</span> <span class="nav-label">Reports</span></a></li>
+                    <li data-page="settings"><a href="#"><span class="nav-icon">⚙️</span> <span class="nav-label">Settings</span></a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <div class="main" id="main">
+            <!-- TOP NAVBAR -->
+            <nav class="navbar">
+                <div class="navbar-left">
+                    <!-- mobile menu toggle (visible when collapsed) -->
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+                    <div class="search-box">
+                        <input type="text" placeholder="Search..." id="globalSearch">
+                    </div>
+                </div>
+                <div class="navbar-right">
+                    <div class="notifications" id="notifications">
+                        <span class="icon">🔔</span>
+                        <span class="badge">3</span>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="user-avatar">👤</div>
+                        <span class="user-name">John Doe</span>
+                        <div class="dropdown-menu" id="dropdownMenu">
+                            <a href="#" data-page="profile">Profile</a>
+                            <a href="#" id="logoutBtn">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- DYNAMIC CONTENT PANEL -->
+            <div class="content" id="content">
+                <!-- content will be injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: ADD/EDIT USER (hidden by default) -->
+    <div class="modal" id="userModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 id="modalTitle">Add User</h2>
+            <form id="userForm">
+                <input type="hidden" id="userId">
+                <div class="form-group">
+                    <label for="userName">Name</label>
+                    <input type="text" id="userName" required>
+                </div>
+                <div class="form-group">
+                    <label for="userEmail">Email</label>
+                    <input type="email" id="userEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="userRole">Role</label>
+                    <select id="userRole">
+                        <option>Admin</option>
+                        <option>Editor</option>
+                        <option>Viewer</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">Save</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- DELETE CONFIRMATION MODAL (simple) -->
+    <div class="modal" id="deleteModal">
+        <div class="modal-content">
+            <h3>Confirm Delete</h3>
+            <p>Are you sure you want to delete this user?</p>
+            <button id="confirmDelete" class="btn-danger">Delete</button>
+            <button id="cancelDelete" class="btn-secondary">Cancel</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

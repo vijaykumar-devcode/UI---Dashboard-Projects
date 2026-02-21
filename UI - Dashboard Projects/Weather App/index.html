@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WeatherPro · Dashboard</title>
+  <!-- Font Awesome 5 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode">
+  <div class="app-container">
+    <!-- Top Navbar -->
+    <nav class="top-navbar">
+      <div class="navbar-left">
+        <i class="fas fa-bars sidebar-toggle" id="sidebarToggle"></i>
+        <div class="logo">
+          <i class="fas fa-cloud-sun"></i>
+          <span>WeatherPro</span>
+        </div>
+      </div>
+
+      <div class="search-container">
+        <form id="searchForm">
+          <input type="text" id="cityInput" placeholder="Search city..." autocomplete="off">
+          <button type="submit"><i class="fas fa-search"></i></button>
+        </form>
+      </div>
+
+      <div class="profile-dropdown">
+        <div class="profile-icon" id="profileBtn">
+          <i class="fas fa-user-circle"></i>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="dropdown-menu" id="dropdownMenu">
+          <a href="#" id="dropdownSettings"><i class="fas fa-cog"></i> Settings</a>
+          <div class="darkmode-toggle" id="dropdownDarkMode">
+            <i class="fas fa-moon"></i> Dark Mode
+            <label class="switch">
+              <input type="checkbox" id="darkModeCheckbox">
+              <span class="slider round"></span>
+            </label>
+          </div>
+          <a href="#" id="dropdownLogout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content + Sidebar -->
+    <div class="content-wrapper">
+      <!-- Sidebar (collapsible) -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-menu">
+          <div class="menu-item active" data-page="dashboard">
+            <i class="fas fa-tachometer-alt"></i>
+            <span class="menu-text">Dashboard</span>
+          </div>
+          <div class="menu-item" data-page="forecast">
+            <i class="fas fa-calendar-week"></i>
+            <span class="menu-text">Forecast</span>
+          </div>
+          <div class="menu-item" data-page="saved">
+            <i class="fas fa-heart"></i>
+            <span class="menu-text">Saved Cities</span>
+          </div>
+          <div class="menu-item" data-page="settings">
+            <i class="fas fa-sliders-h"></i>
+            <span class="menu-text">Settings</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content Area (dynamic) -->
+      <main class="main-content" id="mainContent">
+        <!-- Loader will be shown here when fetching -->
+        <div class="loader-overlay hidden" id="loader">
+          <div class="spinner"></div>
+        </div>
+
+        <!-- Dynamic page content injected via JS -->
+        <div id="pageContent"></div>
+      </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-links">
+        <a href="#">About</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#"><i class="fab fa-github"></i> GitHub</a>
+      </div>
+      <div class="footer-copy">
+        &copy; 2025 WeatherPro. Powered by OpenWeatherMap.
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
